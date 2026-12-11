@@ -72,7 +72,7 @@ infra/tools/bb/${platform} git_revision:3148350dc86c56ab2462d33db18785a730402858
 infra/tools/rdb/${platform} git_revision:9fe5fef212ec9c376f658dce50162514dababfe4
 
 # dirmd, a tool to work with DIR_METADATA files
-infra/tools/dirmd/${platform} git_revision:9fe5fef212ec9c376f658dce50162514dababfe4
+infra/tools/dirmd/${platform} git_revision:80055a81e750062905d20fa02868b5c90032b558
 
 # Pinpoint CLI
 infra/chromeperf/pinpoint/${platform} git_revision:9fe5fef212ec9c376f658dce50162514dababfe4
