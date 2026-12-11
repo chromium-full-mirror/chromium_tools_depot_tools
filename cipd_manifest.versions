@@ -694,12 +694,12 @@ infra/tools/luci/vpython3/windows-arm64
 	rpDYQZ1lPWZ8nTKs3ak-t027dv-JsrCIHryDk1EA01wC
 
 infra/tools/mac_toolchain/mac-amd64
-	git_revision:c608fcfc55805a4d856e3f13496cd61db4abf264
-	63TU752_GyZQRHzlB4kczjPHtR4psCemkVGM52usHokC
+	git_revision:052c60afad74af770f11bf6650ea52483c974078
+	TDfEWSSViwKrnsmTmH5yf_37QK9PCQCuJZwzSpdnM70C
 
 infra/tools/mac_toolchain/mac-arm64
-	git_revision:c608fcfc55805a4d856e3f13496cd61db4abf264
-	xf3eFOoAAhXyygd9jGgRPEeDuxzJS85TvLd3TWHUD0wC
+	git_revision:052c60afad74af770f11bf6650ea52483c974078
+	3Bt_O31IqE77rQGGZz0XY6J2Ux7-5lL5dPB2TXtmEbUC
 
 infra/tools/prpc/linux-386
 	git_revision:9fe5fef212ec9c376f658dce50162514dababfe4

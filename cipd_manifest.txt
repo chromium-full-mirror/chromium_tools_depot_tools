@@ -42,7 +42,7 @@ infra/tools/luci/led/${platform} git_revision:9fe5fef212ec9c376f658dce50162514da
 infra/tools/luci/lucicfg/${platform} git_revision:1eeff6d2fffd4ed69af193d48ee762c796930483
 
 # Mac toolchain installer
-infra/tools/mac_toolchain/${os=mac}-${arch} git_revision:c608fcfc55805a4d856e3f13496cd61db4abf264
+infra/tools/mac_toolchain/${os=mac}-${arch} git_revision:052c60afad74af770f11bf6650ea52483c974078
 
 # LUCI rpc command line tool
 infra/tools/prpc/${platform} git_revision:9fe5fef212ec9c376f658dce50162514dababfe4
