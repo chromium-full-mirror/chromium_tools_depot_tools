@@ -15,7 +15,7 @@ from recipe_engine import recipe_api
 # implemented with a proto message.
 _PROPERTY_DEFAULTS = {
   "toolchain_pkg": "infra/tools/mac_toolchain/${platform}",
-  "toolchain_ver": "git_revision:69b017921c0fb07ddc9781049d9d09a9948c7d1d",
+  "toolchain_ver": "git_revision:052c60afad74af770f11bf6650ea52483c974078",
 }
 
 # Rationalized from https://en.wikipedia.org/wiki/Xcode.
