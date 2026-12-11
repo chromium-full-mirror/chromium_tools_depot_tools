@@ -89,7 +89,11 @@ def download_gsutil(version, target_dir):
 
     # Get md5 hash of the remote file from the metadata.
     metadata_url = "%s%s" % (API_URL, filename)
-    metadata = json.load(urllib.request.urlopen(metadata_url))
+    metadata = json.load(
+        urllib.request.urlopen(
+            metadata_url, timeout=gclient_utils.NETWORK_TIMEOUT
+        )
+    )
     remote_md5 = base64.b64decode(metadata["md5Hash"])
 
     # Calculate the md5 hash of the local file.
@@ -109,7 +113,11 @@ def download_gsutil(version, target_dir):
 
     # Download the file.
     url = "%s%s" % (GSUTIL_URL, filename)
-    urllib.request.urlretrieve(url, target_filename)
+    with urllib.request.urlopen(
+        url, timeout=gclient_utils.NETWORK_TIMEOUT
+    ) as response:
+        with open(target_filename, "wb") as f:
+            shutil.copyfileobj(response, f)
 
     # Check if the file was downloaded correctly.
     if calc_local_md5() != remote_md5:

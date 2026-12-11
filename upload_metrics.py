@@ -9,6 +9,7 @@ import urllib.error
 import urllib.request
 
 import auth
+import gclient_utils
 import metrics_utils
 
 
@@ -24,12 +25,14 @@ def main():
                 url=metrics_utils.APP_URL + "/upload",
                 data=metrics.encode("utf-8"),
                 headers=headers,
-            )
+            ),
+            timeout=gclient_utils.NETWORK_TIMEOUT,
         )
     except (
         urllib.error.HTTPError,
         urllib.error.URLError,
         http.client.RemoteDisconnected,
+        TimeoutError,
     ):
         pass
 

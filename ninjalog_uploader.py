@@ -229,7 +229,9 @@ def _getGCEInfo():
     url = "http://metadata.google.internal/computeMetadata/v1/?recursive=true"
     request = urllib.request.Request(url, headers={"Metadata-Flavor": "Google"})
     try:
-        response = urllib.request.urlopen(request)
+        response = urllib.request.urlopen(
+            request, timeout=gclient_utils.NETWORK_TIMEOUT
+        )
         meta = json.load(response)
     except Exception as e:
         # Only GCE machines can access to the metadata server.
@@ -271,7 +273,8 @@ def UploadNinjaLog(server, ninjalog, metadata):
                     "Content-Encoding": "gzip",
                     "Authorization": "Bearer " + token,
                 },
-            )
+            ),
+            timeout=gclient_utils.NETWORK_TIMEOUT,
         )
         status = resp.status
         logging.info("response header: %s", resp.headers)

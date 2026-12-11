@@ -17,6 +17,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT_DIR)
 
 import auth  # noqa: E402
+import gclient_utils  # noqa: E402
 import ninjalog_uploader  # noqa: E402
 
 
@@ -423,6 +424,10 @@ class NinjalogUploaderTest(unittest.TestCase):
         self.assertEqual(req.get_header("Content-encoding"), "gzip")
         self.assertEqual(
             req.get_header("Authorization"), "Bearer test-access-token"
+        )
+        self.assertEqual(
+            mock_urlopen.call_args[1]["timeout"],
+            gclient_utils.NETWORK_TIMEOUT,
         )
         decompressed = gzip.decompress(req.data).decode("utf-8")
         self.assertIn("# end of ninja log\n", decompressed)
