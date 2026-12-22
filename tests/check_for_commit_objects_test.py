@@ -207,6 +207,25 @@ class CheckForCommitObjectsTest(unittest.TestCase):
         )
         self.assertEqual(1, call_count)
 
+    def testLiteralPathspecsPassedBeforeLsTree(self) -> None:
+        self.input_api.files = [
+            MockRelativeFile("README.md", []),
+            MockRelativeFile(":sub", []),
+        ]
+        self.input_api.subprocess.check_output = mock.Mock(return_value=b"")
+
+        presubmit_canned_checks.CheckForCommitObjects(
+            self.input_api, self.output_api
+        )
+
+        args = self.input_api.subprocess.check_output.call_args[0][0]
+        self.assertIn("--literal-pathspecs", args)
+        self.assertIn("ls-tree", args)
+        self.assertLess(
+            args.index("--literal-pathspecs"), args.index("ls-tree")
+        )
+        self.assertIn(":sub", args[args.index("--") + 1 :])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2966,7 +2966,15 @@ def CheckForCommitObjects(input_api, output_api):
     import git_common
 
     def _GetTreeData() -> bytes:
-        base_cmd = [git_common.GIT_EXE, "ls-tree", "-z", "--full-tree", "HEAD"]
+        # Disable git pathspec magic so ':'-prefixed paths are matched literally.
+        base_cmd = [
+            git_common.GIT_EXE,
+            "--literal-pathspecs",
+            "ls-tree",
+            "-z",
+            "--full-tree",
+            "HEAD",
+        ]
         if deps_modified:
             return input_api.subprocess.check_output(
                 base_cmd + ["-r"],
