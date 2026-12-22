@@ -546,8 +546,8 @@ infra/tools/luci/luci/linux-amd64
 	oBw2x8ToCNJv0qMhmcTNJd9jIPf3rqYRN6-ojwbt9fUC
 
 infra/tools/luci/luci/linux-arm64
-	git_revision:e0b1850ed0e4e930542e41c8624233bf2fd90145
-	TzBaqBd6TaiVN2MYB1P7sYNRwIyGK8ESTSrqeDygrYYC
+	git_revision:468f894d99c8d37cfeb1d8163675edd8f45c76e2
+	3t2EB0SVPaKtFflfBWOlE-WYrTDC3JSxlKsr_Vm1TwIC
 
 infra/tools/luci/luci/mac-amd64
 	git_revision:468f894d99c8d37cfeb1d8163675edd8f45c76e2
